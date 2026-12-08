@@ -1,18 +1,15 @@
 
- // ==============================
+// ==============================
 // MOBILE NAVIGATION
 // ==============================
 
 const menuToggle = document.getElementById("menu-toggle");
-
 const navLinks = document.getElementById("nav-links");
 
 menuToggle.addEventListener("click", function () {
-
     navLinks.classList.toggle("active");
 
     const isOpen = navLinks.classList.contains("active");
-
     menuToggle.setAttribute("aria-expanded", isOpen);
 
     if (isOpen) {
@@ -20,7 +17,6 @@ menuToggle.addEventListener("click", function () {
     } else {
         menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
     }
-
 });
 
 
@@ -29,17 +25,11 @@ menuToggle.addEventListener("click", function () {
 const navItems = document.querySelectorAll(".nav-links a");
 
 navItems.forEach(function (link) {
-
     link.addEventListener("click", function () {
-
         navLinks.classList.remove("active");
-
         menuToggle.setAttribute("aria-expanded", "false");
-
         menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-
     });
-
 });
 
 
@@ -50,28 +40,18 @@ navItems.forEach(function (link) {
 const revealElements = document.querySelectorAll(".reveal");
 
 const observer = new IntersectionObserver(function (entries) {
-
     entries.forEach(function (entry) {
-
         if (entry.isIntersecting) {
-
             entry.target.classList.add("show");
-
             observer.unobserve(entry.target);
-
         }
-
     });
-
 }, {
     threshold: 0.15
 });
 
-
 revealElements.forEach(function (element) {
-
     observer.observe(element);
-
 });
 
 
@@ -80,7 +60,6 @@ revealElements.forEach(function (element) {
 // ==============================
 
 const yearElement = document.getElementById("year");
-
 yearElement.textContent = new Date().getFullYear();
 
 
@@ -91,39 +70,27 @@ yearElement.textContent = new Date().getFullYear();
 const sections = document.querySelectorAll("section[id]");
 
 window.addEventListener("scroll", function () {
-
     let currentSection = "";
 
     sections.forEach(function (section) {
-
         const sectionTop = section.offsetTop - 150;
-
         const sectionHeight = section.offsetHeight;
 
         if (
             window.scrollY >= sectionTop &&
             window.scrollY < sectionTop + sectionHeight
         ) {
-
             currentSection = section.getAttribute("id");
-
         }
-
     });
 
-
     navItems.forEach(function (link) {
-
         link.classList.remove("active");
 
         if (link.getAttribute("href") === "#" + currentSection) {
-
             link.classList.add("active");
-
         }
-
     });
-
 });
 
 
@@ -132,12 +99,10 @@ window.addEventListener("scroll", function () {
 // ==============================
 
 async function loadProjects() {
-
     const projectsContainer = document.getElementById("projects-container");
 
     try {
-
-        const response = await fetch("http://localhost:5000/api/projects");
+        const response = await fetch("https://personalportfolio-9tpa.onrender.com/api/projects");
 
         if (!response.ok) {
             throw new Error("Failed to fetch projects");
@@ -148,7 +113,6 @@ async function loadProjects() {
         projectsContainer.innerHTML = "";
 
         projects.forEach(function (project, index) {
-
             const card = document.createElement("div");
             card.className = "project-card";
 
@@ -189,12 +153,9 @@ async function loadProjects() {
             techList.className = "tech-list";
 
             project.technologies.forEach(function (technology) {
-
                 const tech = document.createElement("span");
                 tech.textContent = technology;
-
                 techList.appendChild(tech);
-
             });
 
             content.appendChild(number);
@@ -206,17 +167,12 @@ async function loadProjects() {
             card.appendChild(content);
 
             projectsContainer.appendChild(card);
-
         });
 
     } catch (error) {
-
         console.error("Error loading projects:", error);
-
         projectsContainer.textContent = "Unable to load projects.";
-
     }
-
 }
 
 loadProjects();
