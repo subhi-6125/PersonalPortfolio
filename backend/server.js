@@ -5,7 +5,9 @@ const cors = require("cors");
 require("dotenv").config();
 
 const app = express();
+
 const Project = require("./models/Project");
+const Message = require("./models/Message");
 
 app.use(cors());
 app.use(express.json());
@@ -46,6 +48,44 @@ app.get("/api/projects", async (req, res) => {
         res.status(500).json({
             message: "Error fetching projects",
             error: error.message
+        });
+    }
+});
+
+// Contact Form API (POST)
+app.post("/api/messages", async (req, res) => {
+    try {
+        const { name, email, subject, message } = req.body;
+
+        if (
+            !name?.trim() ||
+            !email?.trim() ||
+            !subject?.trim() ||
+            !message?.trim()
+        ) {
+            return res.status(400).json({
+                message: "Please fill in all fields."
+            });
+        }
+
+        const newMessage = new Message({
+            name,
+            email,
+            subject,
+            message
+        });
+
+        await newMessage.save();
+
+        res.status(201).json({
+            message: "Message sent successfully!"
+        });
+
+    } catch (error) {
+        console.error("Error saving contact message:", error);
+
+        res.status(500).json({
+            message: "Unable to send message. Please try again."
         });
     }
 });

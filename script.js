@@ -176,3 +176,62 @@ async function loadProjects() {
 }
 
 loadProjects();
+
+// Contact Form Submission
+const contactForm = document.getElementById("contact-form");
+const contactStatus = document.getElementById("contact-status");
+
+if (contactForm && contactStatus) {
+    contactForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+
+        submitButton.disabled = true;
+        contactStatus.textContent = "Sending...";
+        contactStatus.style.color = "";
+
+        try {
+            const formData = new FormData(contactForm);
+
+            const response = await fetch(
+                "https://personalportfolio-9tpa.onrender.com/api/messages",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: formData.get("name"),
+                        email: formData.get("email"),
+                        subject: formData.get("subject"),
+                        message: formData.get("message")
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message);
+            }
+
+            contactStatus.textContent = "Message sent successfully!";
+            contactStatus.style.color = "green";
+
+            contactForm.reset();
+
+        } catch (error) {
+            console.error("Contact Form Error:", error);
+
+            contactStatus.textContent =
+                "Unable to send message. Please try again.";
+
+            contactStatus.style.color = "red";
+
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+}
+
